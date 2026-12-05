@@ -10,6 +10,7 @@ export async function connect() {
     return client.db("clueless_closet");
 }
 
+/* calls the connect and actually brings the collection*/
 export async function getCollection(collectionName: string) {
     const db = await connect();
     return db.collection(collectionName);
