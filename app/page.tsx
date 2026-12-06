@@ -1,11 +1,7 @@
-import Image from "next/image";
-import styles from "./page.module.css";
-import Link from "next/link";
+// Rahifah
 
-export default function Home() {
-  return (
-    < >
-      <Link href="/upload">Upload clothing</Link>
-    </>
-  );
+import { redirect } from "next/navigation";
+
+export default function HomePage() {
+    redirect("/wardrobe");
 }
