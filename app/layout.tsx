@@ -9,8 +9,6 @@ const geistSans = Geist({
     subsets: ["latin"],
 });
 
-// Child | Parent format: a page exporting title "Wardrobe" renders
-// as "Wardrobe | Cher's Virtual Closet".
 export const metadata: Metadata = {
     title: {
         default: "Cher's Virtual Closet",

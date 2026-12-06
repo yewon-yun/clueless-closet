@@ -35,6 +35,8 @@ const CabinetContainer = styled.section`
   gap: 1.25rem;
 `;
 
+/* This is CSS Grid (display: grid),
+and I did it because it puts the arrow, image, and arrow in a row without needing a <div> */
 const WardrobeSlot = styled.article`
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -66,6 +68,9 @@ const ArrowButton = styled.button`
   }
 `;
 
+/* This is position: relative on the image frame,
+and I did it because next/image's fill needs its parent to be positioned,
+and I learned it from https://nextjs.org/docs/app/api-reference/components/image */
 const ImageFrame = styled.figure`
   position: relative;
   width: 160px;
@@ -124,7 +129,9 @@ export default function WardrobeCabinet() {
             {SECTIONS.map((section, sectionIdx) => {
                 const currentItemNumber = indices[sectionIdx] + 1;
                 const imagePath = `/images/${section.prefix}/${section.prefix}${currentItemNumber}.png`;
-
+/* This is aria-label on the wardrobe sections and arrow buttons,
+and I did it because the text labels are gone, so screen readers need to know what each section is,
+and I learned it from https://developer.mozilla.org/docs/Web/Accessibility/ARIA/Attributes */
                 return (
                     <WardrobeSlot key={section.id} aria-label={section.label}>
                         <ArrowButton
@@ -134,7 +141,9 @@ export default function WardrobeCabinet() {
                         >
                             &lt;
                         </ArrowButton>
-
+{/* This is the next/image component with the fill and sizes props,
+and I did it because it optimizes the image, fill fits it to the frame, and sizes says how wide it shows,
+and I learned it from https://nextjs.org/docs/app/api-reference/components/image */}
                         <ImageFrame>
                             <Image
                                 src={imagePath}

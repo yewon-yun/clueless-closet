@@ -63,6 +63,9 @@ const Nav = styled.nav`
     }
 `;
 
+/* This is a transient prop ($isActive) with a generic type on a styled component,
+and I did it because the $ keeps the prop for styling only instead of passing it to the HTML,
+and the <{ ... }> tells TypeScript what props it accepts */
 const StyledLink = styled(Link)<{ $isActive: boolean }>`
     text-decoration: none;
     font-weight: bold;
@@ -96,6 +99,9 @@ export default function NavBar() {
                 <ul>
                     {NAV_LINKS.map((link) => (
                         <li key={link.href}>
+{/* This is the aria-current="page" attribute,
+and I did it because it tells screen readers which link is the current page,
+and I learned it from https://a11y-guidelines.orange.com/en/articles/using-aria-current-attribute */}
                             <StyledLink
                                 href={link.href}
                                 $isActive={pathname === link.href}

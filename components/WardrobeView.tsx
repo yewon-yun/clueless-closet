@@ -11,7 +11,6 @@ const Main = styled.main`
   flex-direction: column;
   align-items: center;
 
-  /* Visually hidden, still read by screen readers; main must begin with a heading */
   h2 {
     position: absolute;
     width: 1px;

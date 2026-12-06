@@ -4,8 +4,8 @@ import React, { useState } from "react";
 import { useServerInsertedHTML } from "next/navigation";
 import { ServerStyleSheet, StyleSheetManager } from "styled-components";
 
-// Collects styled-components CSS during SSR so the server HTML ships with
-// its styles (prevents flash of unstyled content and hydration mismatches).
+/* This is a style registry for styled-components (ServerStyleSheet, StyleSheetManager, useServerInsertedHTML),
+and I did it because it lets the styles show up in the server render so the page doesn't flash unstyled */
 export default function StyledComponentsRegistry({
                                                      children,
                                                  }: Readonly<{ children: React.ReactNode }>) {

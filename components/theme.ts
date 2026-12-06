@@ -1,3 +1,5 @@
+/* This is an "as const" assertion on the colors object,
+and I did it because it makes the colors read-only so they can't be changed by accident */
 export const COLORS = {
     pink: "#db2777",
     deepPink: "#be185d",

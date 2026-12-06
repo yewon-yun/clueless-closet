@@ -9,7 +9,8 @@ body {
     flex-direction: column;
     align-items: center;
     padding: 2rem 1rem;
-    /* Cher's iconic yellow plaid */
+    /* This is the repeating-linear-gradient() function,
+    and I did it because it draws the plaid background with CSS instead of an image */
     background-color: #fde68a;
     background-image:
             repeating-linear-gradient(0deg, rgba(190, 24, 93, 0.35) 0 12px, transparent 12px 60px),
