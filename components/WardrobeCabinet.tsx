@@ -6,6 +6,8 @@ import { useState } from "react";
 import Image from "next/image";
 import styled from "styled-components";
 import { COLORS } from "./theme";
+// jen added an import to rahifah's file for a button needed to save outfits to the calendar
+import SaveOutfitButton from "./calendar/SaveOutfitButton";
 
 interface WardrobeSection {
     id: string;
@@ -124,6 +126,19 @@ export default function WardrobeCabinet() {
         setIndices(SECTIONS.map(() => Math.floor(Math.random() * ITEMS_PER_SECTION)));
     };
 
+    // jen added this to rahifah's file so the outfit on screen can be saved to the calendar.
+    // it turns the current picture in each section into a clothing item, using the same image paths shown above.
+    const currentItems = SECTIONS.map((section, sectionIdx) => {
+        const itemNumber = indices[sectionIdx] + 1;
+        return {
+            id: `${section.prefix}${itemNumber}`,
+            name: `${section.id} ${itemNumber}`,
+            category: section.id,
+            description: "",
+            image: `/images/${section.prefix}/${section.prefix}${itemNumber}.png`,
+        };
+    });
+
     return (
         <CabinetContainer>
             {SECTIONS.map((section, sectionIdx) => {
@@ -167,6 +182,9 @@ and I learned it from https://nextjs.org/docs/app/api-reference/components/image
             <MatchButton type="button" onClick={handleRandomize}>
                 &quot;AS IF!&quot; &bull; MATCH OUTFIT
             </MatchButton>
+
+            {/* jen added the save outfit button to rahifah's file so users can save this outfit to the calendar */}
+            <SaveOutfitButton items={currentItems} />
         </CabinetContainer>
     );
 }
