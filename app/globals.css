@@ -26,3 +26,8 @@ button {
 img {
     max-width: 100%;
 }
+
+body.plain-background {
+    background-image: none;
+    background-color: #fbcfe8;
+}

@@ -7,7 +7,11 @@
 
 import styled from "styled-components";
 import { COLORS } from "@/components/theme";
+<<<<<<< HEAD
 import type { Outfit } from "@/types/Outfits";
+=======
+import type { Outfit } from "@/types/Outfit";
+>>>>>>> origin/main
 import { WEEK_DAYS, type WeekDay, type WeekPlan } from "@/types/Calendar";
 import OutfitPreview from "./OutfitPreview";
 import { buttonStyles } from "./calendarStyles";
@@ -69,4 +73,8 @@ export default function WeekGrid(props: { plan: WeekPlan; outfits: Outfit[]; onC
             })}
         </Grid>
     );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

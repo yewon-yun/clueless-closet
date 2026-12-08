@@ -16,4 +16,8 @@ export default async function CalendarPage() {
     const plan = await getWeekPlan();
 
     return <WeeklyCalendar outfits={outfits} initialPlan={plan} />;
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

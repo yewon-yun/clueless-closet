@@ -7,8 +7,13 @@
  */
 
 import { getCollection } from "@/db";
+<<<<<<< HEAD
 import type { ClothingItem } from "@/types/ClothingItem";
 import type { Outfit } from "@/types/Outfits";
+=======
+import type { ClothingItem } from "@/components/Closet";
+import type { Outfit } from "@/types/Outfit";
+>>>>>>> origin/main
 import { OUTFITS_COLLECTION } from "./outfitCollections";
 
 export default async function saveOutfit(name: string, items: ClothingItem[]): Promise<Outfit> {
@@ -30,4 +35,8 @@ export default async function saveOutfit(name: string, items: ClothingItem[]): P
 
     // return it in the same shape the calendar page uses.
     return { id: res.insertedId.toHexString(), name: cleanName, items: items };
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

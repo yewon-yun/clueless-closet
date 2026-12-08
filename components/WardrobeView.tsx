@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "styled-components";
-import WardrobeCabinet from "./WardrobeCabinet";
+import WardrobeCabinet, { type ClothingIds } from "./WardrobeCabinet";
 
 const Main = styled.main`
   width: 100%;
@@ -19,11 +19,15 @@ const Main = styled.main`
   }
 `;
 
-export default function WardrobeView() {
+interface WardrobeViewProps {
+    items: ClothingIds;
+}
+
+export default function WardrobeView({ items }: WardrobeViewProps) {
     return (
         <Main>
             <h2>Outfit Matcher</h2>
-            <WardrobeCabinet />
+            <WardrobeCabinet items={items} />
         </Main>
     );
 }

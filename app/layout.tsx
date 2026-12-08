@@ -4,6 +4,7 @@ import StyledComponentsRegistry from "@/components/StyledComponentsRegistry";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import "./globals.css";
+import BackgroundToggle from "@/components/BackgroundToggle";
 
 const geistSans = Geist({
     subsets: ["latin"],
@@ -18,19 +19,20 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({
-                                       children,
-                                   }: Readonly<{
+    children,
+}: Readonly<{
     children: React.ReactNode;
 }>) {
     return (
         <html lang="en" className={geistSans.className}>
-        <body>
-        <StyledComponentsRegistry>
-            <NavBar />
-            {children}
-            <Footer />
-        </StyledComponentsRegistry>
-        </body>
+            <body>
+                <StyledComponentsRegistry>
+                    <BackgroundToggle />
+                    <NavBar />
+                    {children}
+                    <Footer />
+                </StyledComponentsRegistry>
+            </body>
         </html>
     );
 }
