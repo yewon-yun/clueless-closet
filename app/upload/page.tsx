@@ -27,6 +27,7 @@ async function uploadPhoto(formData: FormData) {
             return "Tags must be 200 characters or fewer.";
         }
         /* to remove duplicates and split data based on # or space or comma and remove empty string !*/
+        /*... returns it back to aray */
         tags = [...new Set(input.toLowerCase().split(/[\s,#]+/).filter(Boolean))];
     }
 
@@ -45,7 +46,7 @@ export default function Upload() {
         <main>
             <UploadBox>
                 <h1>Upload clothing</h1>
-                <UploadForm uploadPhoto={uploadPhoto} />
+                <UploadForm uploadPhoto={uploadPhoto}/>
             </UploadBox>
         </main>
     );
