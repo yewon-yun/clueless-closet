@@ -7,22 +7,21 @@ import Image from "next/image";
 import styled from "styled-components";
 import { COLORS } from "./theme";
 // jen added an import to rahifah's file for a button needed to save outfits to the calendar
-import SaveOutfitButton from "./calendar/SaveOutfitButton";
+import SaveOutfitButton from "@/components/calendar/SaveOutfitButton";
 
 interface WardrobeSection {
     id: string;
     label: string;
-    prefix: string;
 }
 
-const SECTIONS: WardrobeSection[] = [
-    { id: "accessory", label: "ACCESSORIES", prefix: "accessory" },
-    { id: "top", label: "TOPS", prefix: "top" },
-    { id: "bottom", label: "BOTTOMS", prefix: "bottom" },
-    { id: "shoes", label: "SHOES", prefix: "shoes" },
-];
+export type ClothingIds = Record<string, string[]>;
 
-const ITEMS_PER_SECTION = 5;
+const SECTIONS: WardrobeSection[] = [
+    { id: "accessory", label: "ACCESSORIES" },
+    { id: "top", label: "TOPS" },
+    { id: "bottom", label: "BOTTOMS" },
+    { id: "shoes", label: "SHOES" },
+];
 
 const CabinetContainer = styled.section`
   width: 100%;
@@ -71,16 +70,24 @@ const ArrowButton = styled.button`
 `;
 
 /* This is position: relative on the image frame,
-and I did it because next/image's fill needs its parent to be positioned,
-and I learned it from https://nextjs.org/docs/app/api-reference/components/image */
+and I did it because next/image's fill needs its parent to be positioned */
 const ImageFrame = styled.figure`
   position: relative;
   width: 160px;
   height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   img {
     object-fit: contain;
   }
+`;
+
+const EmptyMessage = styled.p`
+  font-size: 0.8rem;
+  color: ${COLORS.gray};
+  text-align: center;
 `;
 
 const MatchButton = styled.button`
@@ -107,84 +114,109 @@ const MatchButton = styled.button`
   }
 `;
 
-export default function WardrobeCabinet() {
+interface WardrobeCabinetProps {
+    items: ClothingIds;
+}
+
+export default function WardrobeCabinet({ items }: WardrobeCabinetProps) {
     const [indices, setIndices] = useState<number[]>(SECTIONS.map(() => 0));
 
     const handleNavigate = (sectionIndex: number, direction: "left" | "right") => {
+        const total = items[SECTIONS[sectionIndex].id].length;
+
+        if (total === 0) {
+            return;
+        }
+
         setIndices((prevIndices) => {
             const nextIndices = [...prevIndices];
             const step = direction === "left" ? -1 : 1;
 
-            nextIndices[sectionIndex] =
-                (nextIndices[sectionIndex] + step + ITEMS_PER_SECTION) % ITEMS_PER_SECTION;
+            nextIndices[sectionIndex] = (nextIndices[sectionIndex] + step + total) % total;
 
             return nextIndices;
         });
     };
 
     const handleRandomize = () => {
-        setIndices(SECTIONS.map(() => Math.floor(Math.random() * ITEMS_PER_SECTION)));
+        setIndices(
+            SECTIONS.map((section) => {
+                const total = items[section.id].length;
+                return total === 0 ? 0 : Math.floor(Math.random() * total);
+            })
+        );
     };
 
-    // jen added this to rahifah's file so the outfit on screen can be saved to the calendar.
-    // it turns the current picture in each section into a clothing item, using the same image paths shown above.
-    const currentItems = SECTIONS.map((section, sectionIdx) => {
-        const itemNumber = indices[sectionIdx] + 1;
-        return {
-            id: `${section.prefix}${itemNumber}`,
-            name: `${section.id} ${itemNumber}`,
-            category: section.id,
-            description: "",
-            image: `/images/${section.prefix}/${section.prefix}${itemNumber}.png`,
-        };
+    // jen's idea, updated to the database version: turns the picture showing in each section into a
+    // clothing item for saving to the calendar. Sections with no uploads are skipped.
+    // The image is our own /api/clothes/<id> route, so saved outfits stay small.
+    const currentItems = SECTIONS.flatMap((section, sectionIdx) => {
+        const id = items[section.id][indices[sectionIdx]];
+
+        if (!id) {
+            return [];
+        }
+
+        return [
+            {
+                id,
+                name: `${section.id} ${indices[sectionIdx] + 1}`,
+                category: section.id,
+                description: "",
+                image: `/api/clothes/${id}`,
+            },
+        ];
     });
 
     return (
         <CabinetContainer>
             {SECTIONS.map((section, sectionIdx) => {
-                const currentItemNumber = indices[sectionIdx] + 1;
-                const imagePath = `/images/${section.prefix}/${section.prefix}${currentItemNumber}.png`;
+                const sectionItems = items[section.id];
+                const currentId = sectionItems[indices[sectionIdx]];
+                const isEmpty = sectionItems.length === 0;
 /* This is aria-label on the wardrobe sections and arrow buttons,
-and I did it because the text labels are gone, so screen readers need to know what each section is,
-and I learned it from https://developer.mozilla.org/docs/Web/Accessibility/ARIA/Attributes */
+and I did it because the text labels are gone, so screen readers need to know what each section is */
                 return (
                     <WardrobeSlot key={section.id} aria-label={section.label}>
                         <ArrowButton
                             type="button"
                             onClick={() => handleNavigate(sectionIdx, "left")}
+                            disabled={isEmpty}
                             aria-label={`Previous ${section.label}`}
                         >
                             &lt;
                         </ArrowButton>
-{/* This is the next/image component with the fill and sizes props,
-and I did it because it optimizes the image, fill fits it to the frame, and sizes says how wide it shows,
-and I learned it from https://nextjs.org/docs/app/api-reference/components/image */}
                         <ImageFrame>
-                            <Image
-                                src={imagePath}
-                                alt={`${section.label} item ${currentItemNumber}`}
-                                fill
-                                sizes="160px"
-                            />
-                        </ImageFrame>
+                            {currentId ? (
+                                <Image
+                                    src={`/api/clothes/${currentId}`}
+                                    alt={`${section.label} item ${indices[sectionIdx] + 1} of ${sectionItems.length}`}
+                                    fill
+                                    sizes="160px"
+                                    unoptimized
+                                />
+                                ) : (
+                                <EmptyMessage>No {section.label.toLowerCase()} uploaded yet</EmptyMessage>
+                        )}
+                    </ImageFrame>
 
-                        <ArrowButton
-                            type="button"
-                            onClick={() => handleNavigate(sectionIdx, "right")}
-                            aria-label={`Next ${section.label}`}
-                        >
-                            &gt;
-                        </ArrowButton>
-                    </WardrobeSlot>
-                );
+                <ArrowButton
+                    type="button"
+                    onClick={() => handleNavigate(sectionIdx, "right")}
+                    disabled={isEmpty}
+                    aria-label={`Next ${section.label}`}
+                >
+                    &gt;
+                </ArrowButton>
+            </WardrobeSlot>
+            );
             })}
 
             <MatchButton type="button" onClick={handleRandomize}>
                 &quot;AS IF!&quot; &bull; MATCH OUTFIT
             </MatchButton>
 
-            {/* jen added the save outfit button to rahifah's file so users can save this outfit to the calendar */}
-            <SaveOutfitButton items={currentItems} />
+            {currentItems.length > 0 && <SaveOutfitButton items={currentItems} />}
         </CabinetContainer>
     );
 }

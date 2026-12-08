@@ -100,8 +100,7 @@ export default function NavBar() {
                     {NAV_LINKS.map((link) => (
                         <li key={link.href}>
 {/* This is the aria-current="page" attribute,
-and I did it because it tells screen readers which link is the current page,
-and I learned it from https://a11y-guidelines.orange.com/en/articles/using-aria-current-attribute */}
+and I did it because it tells screen readers which link is the current page */}
                             <StyledLink
                                 href={link.href}
                                 $isActive={pathname === link.href}
