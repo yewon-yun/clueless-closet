@@ -36,4 +36,8 @@ export default function CalendarError({ retry }: { retry: () => void }) {
             <button type="button" onClick={() => retry()}>Try again</button>
         </Message>
     );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

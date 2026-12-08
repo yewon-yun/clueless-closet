@@ -17,4 +17,8 @@ export default async function getWeekPlan(): Promise<WeekPlan> {
         plan[day] = entry ? entry.outfitId : null;
     }
     return plan;
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

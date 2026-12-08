@@ -40,4 +40,8 @@ export default async function setDayOutfit(day: WeekDay, outfitId: string | null
         { $set: { day: day, outfitId: outfitId } },
         { upsert: true },
     );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

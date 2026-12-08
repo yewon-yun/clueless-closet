@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
-import Closet from "@/components/Closet";
+import Closet from "@/components/closet/Closet";
+import getClosetItems from "@/lib/getClosetItem";
 
-export const metadata: Metadata = {
-    title: "Closet",
-};
+export const dynamic = "force-dynamic";
 
-export default function ClosetPage() {
-    return <Closet items={[]} />;
+
+export default async function ClosetPage() {
+    const items = await getClosetItems();
+    return <Closet items={items} />;
 }

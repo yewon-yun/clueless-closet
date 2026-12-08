@@ -1,7 +1,12 @@
 import { getCollection } from "@/db";
 import { Binary } from "mongodb";
+<<<<<<< HEAD
+import { UploadBox } from "@/components/upload/components/upload/UploadBox";
+import UploadForm from "@/components/upload/components/upload/UploadForm";
+=======
 import { UploadBox } from "../../components/upload/UploadBox";
 import UploadForm from "../../components/upload/UploadForm";
+>>>>>>> origin/main
 
 /* https://mongodb.github.io/node-mongodb-native/7.7/classes/BSON.Binary.html#constructor */
 async function uploadPhoto(formData: FormData) {
