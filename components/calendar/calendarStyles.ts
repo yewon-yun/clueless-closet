@@ -32,9 +32,5 @@ export const buttonStyles = css`
     &:disabled {
         opacity: 0.5;
         cursor: not-allowed;
-    }
-<<<<<<< HEAD
-`;
-=======
-`;
->>>>>>> origin/main
+    }`;
+

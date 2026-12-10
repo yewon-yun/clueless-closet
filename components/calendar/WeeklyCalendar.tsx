@@ -11,11 +11,8 @@ import styled from "styled-components";
 import { COLORS } from "@/components/theme";
 import setDayOutfit from "@/lib/setDayOutfit";
 import deleteOutfit from "@/lib/deleteOutfit";
-<<<<<<< HEAD
+
 import type { Outfit } from "@/types/Outfits";
-=======
-import type { Outfit } from "@/types/Outfit";
->>>>>>> origin/main
 import { WEEK_DAYS, type WeekDay, type WeekPlan } from "@/types/Calendar";
 import PlanOutfitForm from "./PlanOutfitForm";
 import WeekGrid from "./WeekGrid";
@@ -97,8 +94,4 @@ export default function WeeklyCalendar(props: { outfits: Outfit[]; initialPlan: 
             <SavedOutfits outfits={outfits} onDelete={removeOutfit} />
         </Page>
     );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/main

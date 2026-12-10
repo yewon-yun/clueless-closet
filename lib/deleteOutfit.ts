@@ -24,8 +24,4 @@ export default async function deleteOutfit(outfitId: string): Promise<void> {
     // remove every day that had this outfit planned.
     const calendarCollection = await getCollection(CALENDAR_COLLECTION);
     await calendarCollection.deleteMany({ outfitId: outfitId });
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/main

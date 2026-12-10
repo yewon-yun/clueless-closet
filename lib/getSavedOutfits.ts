@@ -3,11 +3,7 @@
  */
 
 import { getCollection } from "@/db";
-<<<<<<< HEAD
 import type { Outfit } from "@/types/Outfits";
-=======
-import type { Outfit } from "@/types/Outfit";
->>>>>>> origin/main
 import { OUTFITS_COLLECTION } from "./outfitCollections";
 
 export default async function getSavedOutfits(): Promise<Outfit[]> {
@@ -20,8 +16,4 @@ export default async function getSavedOutfits(): Promise<Outfit[]> {
         name: o.name,
         items: o.items,
     }));
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/main

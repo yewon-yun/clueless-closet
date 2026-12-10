@@ -7,8 +7,4 @@
 export const OUTFITS_COLLECTION = "outfits";
 
 // one document per planned day: { day: "Monday", outfitId: "<outfit _id>" }.
-<<<<<<< HEAD
 export const CALENDAR_COLLECTION = "calendar";
-=======
-export const CALENDAR_COLLECTION = "calendar";
->>>>>>> origin/main

@@ -10,11 +10,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import styled from "styled-components";
 import saveOutfit from "@/lib/saveOutfit";
-<<<<<<< HEAD
 import type { ClothingItem } from "@/types/ClothingItem";
-=======
-import type { ClothingItem } from "@/components/Closet";
->>>>>>> origin/main
 import { COLORS } from "@/components/theme";
 import { buttonStyles } from "./calendarStyles";
 
@@ -75,8 +71,4 @@ export default function SaveOutfitButton(props: { items: ClothingItem[] }) {
             {message && <p>{message} <Link href="/calendar">See it on the calendar</Link></p>}
         </SaveForm>
     );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/main
