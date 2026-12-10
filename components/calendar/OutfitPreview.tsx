@@ -8,11 +8,8 @@
 import Image from "next/image";
 import styled from "styled-components";
 import { COLORS } from "@/components/theme";
-<<<<<<< HEAD
+
 import type { Outfit } from "@/types/Outfits";
-=======
-import type { Outfit } from "@/types/Outfit";
->>>>>>> origin/main
 
 const Preview = styled.div`
     display: flex;
@@ -53,8 +50,4 @@ export default function OutfitPreview(props: { outfit: Outfit }) {
             </Thumbnails>
         </Preview>
     );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/main

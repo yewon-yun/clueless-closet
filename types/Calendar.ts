@@ -7,8 +7,4 @@ export const WEEK_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"
 export type WeekDay = (typeof WEEK_DAYS)[number];
 
 // which saved outfit (by id) is planned for each day; null means nothing is planned yet.
-<<<<<<< HEAD
 export type WeekPlan = Record<WeekDay, string | null>;
-=======
-export type WeekPlan = Record<WeekDay, string | null>;
->>>>>>> origin/main

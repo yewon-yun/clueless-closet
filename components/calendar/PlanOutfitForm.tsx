@@ -8,11 +8,9 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import { COLORS } from "@/components/theme";
-<<<<<<< HEAD
 import type { Outfit } from "@/types/Outfits";
-=======
-import type { Outfit } from "@/types/Outfit";
->>>>>>> origin/main
+
+
 import { WEEK_DAYS, type WeekDay } from "@/types/Calendar";
 import { buttonStyles, cardStyles } from "./calendarStyles";
 
@@ -105,8 +103,4 @@ export default function PlanOutfitForm(props: { outfits: Outfit[]; onAdd: (day: 
             </Form>
         </Section>
     );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/main

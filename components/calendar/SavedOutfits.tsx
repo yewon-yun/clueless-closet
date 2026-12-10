@@ -7,11 +7,8 @@
 
 import styled from "styled-components";
 import { COLORS } from "@/components/theme";
-<<<<<<< HEAD
+
 import type { Outfit } from "@/types/Outfits";
-=======
-import type { Outfit } from "@/types/Outfit";
->>>>>>> origin/main
 import OutfitPreview from "./OutfitPreview";
 import { buttonStyles, cardStyles } from "./calendarStyles";
 
@@ -70,8 +67,4 @@ export default function SavedOutfits(props: { outfits: Outfit[]; onDelete: (outf
             )}
         </Section>
     );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/main
